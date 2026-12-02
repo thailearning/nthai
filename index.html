@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThaiLearn • แพลตฟอร์มเรียนภาษาไทยออนไลน์ 4 ทักษะ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <button class="brand" id="brand-btn" type="button">
+        <span class="brand-badge">ท</span>
+        <span data-i18n="brand">สวัสดีไทย • ThaiLearn</span>
+      </button>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <button class="nav-btn active" data-view="home" data-i18n="navHome">หน้าแรก</button>
+        <button class="nav-btn" data-view="dashboard" data-i18n="navDashboard">แดชบอร์ด</button>
+        <button class="nav-btn" data-view="studio" data-i18n="navStudio">ห้องเรียน 4 ทักษะ</button>
+        <button class="nav-btn" data-view="vocab" data-i18n="navVocab">คลังคำศัพท์</button>
+      </nav>
+
+      <div class="nav-controls">
+        <div class="streak-chip" title="Learning XP">
+          <span>🔥</span>
+          <span id="header-xp">0 XP</span>
+        </div>
+        <div class="pill-toggle" role="group" aria-label="UI Language">
+          <button type="button" id="lang-th" class="active">TH</button>
+          <button type="button" id="lang-en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div>
+          <span class="hero-tag" data-i18n="heroTag">แพลตฟอร์มเรียนภาษาไทยออนไลน์ • ฟัง พูด อ่าน เขียน</span>
+          <h1 data-i18n="heroTitle">ฝึกภาษาไทยครบทั้ง 4 ทักษะ สำหรับนักเรียนไทยและต่างชาติ</h1>
+          <p data-i18n="heroDesc">ออกแบบเส้นทางการเรียนรู้แยกตามพื้นฐานผู้เรียน พร้อมเสียงเจ้าของภาษา ระบบอัดเสียงฝึกพูด บทความคลิกดูคำศัพท์ และกระดานฝึกเขียน</p>
+          <div class="hero-actions">
+            <button class="btn btn-light" id="hero-start-btn" data-i18n="btnStart">เริ่มเรียน 4 ทักษะ</button>
+            <button class="btn btn-outline-light" id="hero-placement-btn" data-i18n="btnPlacement">ทำแบบทดสอบวัดระดับ</button>
+          </div>
+        </div>
+
+        <div class="track-selector-card">
+          <h3 data-i18n="trackTitle">เลือกเส้นทางผู้เรียนของคุณ</h3>
+          <button class="track-option active" id="track-intl" type="button">
+            <strong data-i18n="trackIntlTitle">International Students (ต่างชาติ)</strong>
+            <span data-i18n="trackIntlDesc">มีคำอ่านโรมัน, คำแปลภาษาอังกฤษ, ฝึกเสียงวรรณยุกต์ และคัดตัวอักษร</span>
+          </button>
+          <button class="track-option" id="track-thai" type="button">
+            <strong data-i18n="trackThaiTitle">นักเรียน / นักศึกษาไทย</strong>
+            <span data-i18n="trackThaiDesc">เน้นจับใจความ, ระดับภาษา, การเขียนเชิงวิชาการ และการใช้คำให้ถูกต้อง</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2 data-i18n="skillsHeading">4 ทักษะหลักในการเรียนรู้</h2>
+        <span id="active-track-badge" style="font-size:0.88rem;font-weight:700;color:var(--primary);"></span>
+      </div>
+
+      <div class="skills-grid">
+        <article class="card skill-card skill-listening" data-open-skill="listening">
+          <div>
+            <div class="skill-icon">🎧</div>
+            <h3 data-i18n="listeningName">ทักษะการฟัง (Listening)</h3>
+            <p data-i18n="listeningDesc">ฟังบทสนทนา ปรับความเร็วเสียง และเปิด-ปิดคำอ่าน/คำแปลได้</p>
+          </div>
+          <div>
+            <div class="progress-track"><div class="progress-fill" id="home-prog-listening" style="width:0%"></div></div>
+            <div class="progress-meta"><span data-i18n="openLesson">เข้าสู่บทเรียน →</span><span id="home-pct-listening">0%</span></div>
+          </div>
+        </article>
+
+        <article class="card skill-card skill-speaking" data-open-skill="speaking">
+          <div>
+            <div class="skill-icon">🎙️</div>
+            <h3 data-i18n="speakingName">ทักษะการพูด (Speaking)</h3>
+            <p data-i18n="speakingDesc">ฟังเสียงต้นแบบ อัดเสียงตัวเองเพื่อเทียบสำเนียงและการออกเสียง</p>
+          </div>
+          <div>
+            <div class="progress-track"><div class="progress-fill" id="home-prog-speaking" style="width:0%"></div></div>
+            <div class="progress-meta"><span data-i18n="openLesson">เข้าสู่บทเรียน →</span><span id="home-pct-speaking">0%</span></div>
+          </div>
+        </article>
+
+        <article class="card skill-card skill-reading" data-open-skill="reading">
+          <div>
+            <div class="skill-icon">📖</div>
+            <h3 data-i18n="readingName">ทักษะการอ่าน (Reading)</h3>
+            <p data-i18n="readingDesc">คลิกที่คำศัพท์ในบทความเพื่อดูความหมายและบันทึกเป็น Flashcard</p>
+          </div>
+          <div>
+            <div class="progress-track"><div class="progress-fill" id="home-prog-reading" style="width:0%"></div></div>
+            <div class="progress-meta"><span data-i18n="openLesson">เข้าสู่บทเรียน →</span><span id="home-pct-reading">0%</span></div>
+          </div>
+        </article>
+
+        <article class="card skill-card skill-writing" data-open-skill="writing">
+          <div>
+            <div class="skill-icon">✍️</div>
+            <h3 data-i18n="writingName">ทักษะการเขียน (Writing)</h3>
+            <p data-i18n="writingDesc">ฝึกเขียนตัวอักษรบนกระดาน เรียงประโยค และเขียนย่อหน้าสั้น</p>
+          </div>
+          <div>
+            <div class="progress-track"><div class="progress-fill" id="home-prog-writing" style="width:0%"></div></div>
+            <div class="progress-meta"><span data-i18n="openLesson">เข้าสู่บทเรียน →</span><span id="home-pct-writing">0%</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- DASHBOARD VIEW -->
+    <section id="view-dashboard" class="view">
+      <div class="section-header">
+        <h2 data-i18n="dashboardTitle">ภาพรวมความก้าวหน้า</h2>
+        <button class="btn btn-secondary btn-sm" id="reset-progress-btn">Reset Demo Progress</button>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="label" data-i18n="statXp">คะแนนสะสม (XP)</div>
+          <div class="value" id="dash-xp">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label" data-i18n="statLessons">บทเรียนที่ผ่าน</div>
+          <div class="value" id="dash-completed">0 / 4</div>
+        </div>
+        <div class="stat-box">
+          <div class="label" data-i18n="statVocab">คำศัพท์ที่บันทึก</div>
+          <div class="value" id="dash-vocab">0</div>
+        </div>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="card">
+          <h3 style="margin-bottom:14px;">ความคืบหน้าแยก 4 ทักษะ (Skill Mastery)</h3>
+          <div id="dash-skill-bars"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px;">Placement & Track</h3>
+          <p id="dash-track-info" style="color:var(--text-muted);font-size:0.92rem;margin-bottom:16px;"></p>
+          <button class="btn btn-primary" id="dash-open-placement" style="width:100%;" data-i18n="btnPlacement">ทำแบบทดสอบวัดระดับ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-SKILL STUDIO VIEW -->
+    <section id="view-studio" class="view">
+      <div class="studio-tabs">
+        <button class="studio-tab active" data-skill="listening">🎧 ฟัง (Listening)</button>
+        <button class="studio-tab" data-skill="speaking">🎙️ พูด (Speaking)</button>
+        <button class="studio-tab" data-skill="reading">📖 อ่าน (Reading)</button>
+        <button class="studio-tab" data-skill="writing">✍️ เขียน (Writing)</button>
+      </div>
+
+      <!-- LISTENING PANEL -->
+      <div class="card studio-panel active" id="panel-listening">
+        <h2 id="listen-title"></h2>
+        <p id="listen-subtitle" style="color:var(--text-muted);font-size:0.92rem;"></p>
+
+        <div class="audio-controls">
+          <button class="btn btn-primary btn-sm" id="listen-play-btn">▶ เล่นเสียงบทสนทนา (Play Audio)</button>
+          <button class="btn btn-secondary btn-sm" id="listen-stop-btn">⏹ หยุด</button>
+          <label style="font-size:0.86rem;font-weight:700;">
+            Speed:
+            <select id="listen-speed" style="padding:5px 8px;border-radius:8px;border:1px solid var(--border);">
+              <option value="0.75">0.75x (ช้า)</option>
+              <option value="1" selected>1.0x (ปกติ)</option>
+              <option value="1.25">1.25x (เร็ว)</option>
+            </select>
+          </label>
+          <label style="font-size:0.86rem;font-weight:600;display:flex;align-items:center;gap:5px;">
+            <input type="checkbox" id="toggle-roman" checked /> แสดงคำอ่าน / Roman
+          </label>
+          <label style="font-size:0.86rem;font-weight:600;display:flex;align-items:center;gap:5px;">
+            <input type="checkbox" id="toggle-trans" checked /> แสดงคำแปล EN
+          </label>
+        </div>
+
+        <div class="transcript-box" id="listen-transcript"></div>
+
+        <div class="quiz-box">
+          <h3 id="listen-quiz-q"></h3>
+          <div class="quiz-options" id="listen-quiz-opts"></div>
+          <div class="feedback-banner" id="listen-feedback"></div>
+        </div>
+      </div>
+
+      <!-- SPEAKING PANEL -->
+      <div class="card studio-panel" id="panel-speaking">
+        <h2 id="speak-title"></h2>
+        <div class="speaking-prompt">
+          <div style="font-size:1.35rem;font-weight:800;margin-bottom:6px;" id="speak-thai"></div>
+          <div class="roman-text" id="speak-roman"></div>
+          <div class="trans-text" id="speak-en" style="margin-top:4px;"></div>
+        </div>
+        <p id="speak-tips" style="font-size:0.9rem;color:var(--text-muted);margin-bottom:12px;"></p>
+
+        <div class="record-bar">
+          <button class="btn btn-secondary btn-sm" id="speak-model-btn">🔊 ฟังเสียงต้นแบบ</button>
+          <button class="btn btn-primary btn-sm" id="speak-rec-btn">🎙️ เริ่มอัดเสียง</button>
+          <span class="rec-dot" id="rec-dot"></span>
+          <span id="rec-status" style="font-size:0.88rem;color:var(--text-muted);">พร้อมบันทึกเสียง</span>
+        </div>
+
+        <audio id="speak-playback" controls style="display:none;width:100%;margin-top:10px;"></audio>
+        <div style="margin-top:14px;">
+          <button class="btn btn-secondary btn-sm" id="speak-complete-btn">✅ บันทึกว่าฝึกพูดบทนี้แล้ว (+25 XP)</button>
+        </div>
+        <div class="feedback-banner" id="speak-feedback"></div>
+      </div>
+
+      <!-- READING PANEL -->
+      <div class="card studio-panel" id="panel-reading">
+        <h2 id="read-title"></h2>
+        <p id="read-instruction" style="color:var(--text-muted);font-size:0.9rem;"></p>
+
+        <div class="reading-passage" id="read-passage"></div>
+
+        <div class="vocab-popup" id="vocab-popup" style="display:none;">
+          <div>
+            <strong id="pop-word" style="font-size:1.15rem;"></strong>
+            <span id="pop-roman" class="roman-text" style="margin-left:8px;"></span>
+            <div id="pop-meaning" style="font-size:0.92rem;color:var(--text-muted);"></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary btn-sm" id="pop-speak-btn">🔊 ฟัง</button>
+            <button class="btn btn-primary btn-sm" id="pop-save-btn">+ บันทึก Flashcard</button>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <h3 id="read-quiz-q"></h3>
+          <div class="quiz-options" id="read-quiz-opts"></div>
+          <div class="feedback-banner" id="read-feedback"></div>
+        </div>
+      </div>
+
+      <!-- WRITING PANEL -->
+      <div class="card studio-panel" id="panel-writing">
+        <h2 id="write-title"></h2>
+
+        <div class="writing-split">
+          <div>
+            <h3 style="font-size:1rem;margin-bottom:8px;">1. กระดานฝึกเขียนอักษรไทย (Tracing Canvas)</h3>
+            <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;" id="trace-char-btns"></div>
+            <div class="canvas-wrap">
+              <canvas id="writing-canvas" width="460" height="260"></canvas>
+            </div>
+            <div style="display:flex;gap:8px;margin-top:10px;">
+              <button class="btn btn-secondary btn-sm" id="canvas-clear-btn">ล้างกระดาน</button>
+              <button class="btn btn-primary btn-sm" id="canvas-done-btn">ตรวจลายมือ (+15 XP)</button>
+            </div>
+            <div class="feedback-banner" id="canvas-feedback"></div>
+          </div>
+
+          <div>
+            <h3 style="font-size:1rem;margin-bottom:6px;">2. เรียงคำสร้างประโยค (Sentence Builder)</h3>
+            <p id="write-sentence-prompt" style="font-size:0.88rem;color:var(--text-muted);"></p>
+            <div class="sentence-dropzone" id="sentence-answer"></div>
+            <div class="tile-bank" id="sentence-bank"></div>
+            <div style="display:flex;gap:8px;margin-bottom:18px;">
+              <button class="btn btn-secondary btn-sm" id="sentence-reset-btn">เริ่มใหม่</button>
+              <button class="btn btn-primary btn-sm" id="sentence-check-btn">ตรวจประโยค (+20 XP)</button>
+            </div>
+            <div class="feedback-banner" id="sentence-feedback"></div>
+
+            <h3 style="font-size:1rem;margin:16px 0 6px;">3. ฝึกเขียนอิสระ (Free Writing)</h3>
+            <p id="write-free-prompt" style="font-size:0.88rem;color:var(--text-muted);margin-bottom:8px;"></p>
+            <textarea class="free-write" id="free-write-input" placeholder="พิมพ์ข้อความภาษาไทยที่นี่..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+              <span id="free-write-count" style="font-size:0.82rem;color:var(--text-muted);">0 ตัวอักษร</span>
+              <button class="btn btn-primary btn-sm" id="free-write-submit">ส่งงานเขียน (+20 XP)</button>
+            </div>
+            <div class="feedback-banner" id="free-write-feedback"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCABULARY FLASHCARDS VIEW -->
+    <section id="view-vocab" class="view">
+      <div class="section-header">
+        <h2 data-i18n="vocabTitle">คลังคำศัพท์ส่วนตัว (Flashcards)</h2>
+      </div>
+      <div id="vocab-list" class="flashcard-grid"></div>
+    </section>
+
+    <!-- PLACEMENT TEST MODAL / VIEW -->
+    <section id="view-placement" class="view">
+      <div class="card" style="max-width:700px;margin:0 auto;">
+        <h2 style="margin-bottom:8px;">แบบทดสอบวัดระดับ (Placement Test)</h2>
+        <p style="color:var(--text-muted);margin-bottom:18px;">ตอบคำถามสั้นๆ เพื่อเลือก Track ที่เหมาะกับคุณ</p>
+        <div id="placement-body"></div>
+        <div class="feedback-banner" id="placement-result"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
